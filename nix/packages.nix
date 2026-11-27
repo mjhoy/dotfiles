@@ -11,6 +11,7 @@ pkgs: with pkgs; [
   ctags
   exiftool
   fd
+  ffmpeg
   fish
   gh
   git
