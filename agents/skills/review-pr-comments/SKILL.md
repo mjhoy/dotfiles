@@ -7,12 +7,41 @@ allowed-tools: [Bash, Read, TodoWrite, AskUserQuestion, Edit, Write, Grep, Glob]
 
 # Review comments
 
-Automate responding to GitHub review comments.
+Work through the review comments on a PR, one at a time.
 
-## Workflow
+1. Fetch the unresolved threads for the current branch's PR (or the PR number
+   given), plus review bodies:
 
-1. Fetch PR comments. Use the PR for the current branch. Parse and number all
-   comments.
-2. Create a todo list with one item per selected comment.
-3. Go through the list, implementing a fix. Wait between each one for me to
-   review and commit.
+   ```bash
+   gh api graphql -F owner='{owner}' -F repo='{repo}' \
+     -F pr="$(gh pr view --json number -q .number)" -f query='
+   query($owner: String!, $repo: String!, $pr: Int!) {
+     repository(owner: $owner, name: $repo) {
+       pullRequest(number: $pr) {
+         reviewThreads(first: 100) {
+           nodes {
+             isResolved
+             isOutdated
+             path
+             line
+             comments(first: 50) { nodes { author { login } body url } }
+           }
+         }
+         reviews(first: 50) { nodes { author { login } state body } }
+       }
+     }
+   }'
+   ```
+
+2. Number and list every unresolved comment, including those from bot
+   reviewers. Group comments that touch the same code. Do not drop a comment
+   as "no action" without saying so.
+3. Start on the first one without asking which to do. After each, stop and
+   wait for me to review and commit.
+   - Do what the comment asks, no more.
+   - If a suggestion changes behaviour or removes code, explain the
+     consequence before applying it.
+   - If there is more than one reasonable fix, give the options first.
+4. For a comment that needs a reply and no code change, draft the reply in a
+   fenced block. I will post it.
+5. After the last comment, run the repo's format and lint commands.
