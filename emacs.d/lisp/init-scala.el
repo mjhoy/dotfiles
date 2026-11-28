@@ -6,7 +6,21 @@
 (setopt sbt:program-options '("-Dsbt.supershell=false"))
 
 (add-to-list 'eglot-server-programs
-             '((scala-ts-mode) "env" "JAVA_TOOL_OPTIONS=-Xmx12g" "metals"))
+             '((scala-ts-mode) "env" "JAVA_TOOL_OPTIONS=-Xmx12g" "metals"
+               :initializationOptions (:isHttpEnabled t)))
+
+;; TODO: Check if this fixed upstream in Metals, or file a bug report.
+(defun mjhoy/eglot-scala-drop-semantic-tokens-refresh (original server)
+  "Do not advertise semantic tokens refresh support to Metals.
+With it, Metals 2.0.0-RC1 never answers onTypeFormatting, which
+eglot sends synchronously on every newline."
+  (let ((capabilities (funcall original server)))
+    (when (memq 'scala-ts-mode (eglot--major-modes server))
+      (cl-remf (plist-get capabilities :workspace) :semanticTokens))
+    capabilities))
+
+(advice-add 'eglot-client-capabilities :around
+            #'mjhoy/eglot-scala-drop-semantic-tokens-refresh)
 
 (defun mjhoy/eglot-format-buffer-maybe ()
   "Format via Metals, setting a reasonable timeout."

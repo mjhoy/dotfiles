@@ -17,9 +17,9 @@
   '(typescript-ts-mode tsx-ts-mode typescript-mode js-ts-mode js-mode))
 
 (defun mjhoy/eglot-disable-typescript-file-watches (original server)
-  "Make TypeScript language servers manage their own file watches."
+  "Make TypeScript and Scala language servers manage their own file watches."
   (let ((capabilities (funcall original server)))
-    (when (seq-intersection mjhoy/eglot-typescript-modes
+    (when (seq-intersection (cons 'scala-ts-mode mjhoy/eglot-typescript-modes)
                             (eglot--major-modes server))
       (setf (plist-get (plist-get capabilities :workspace)
                        :didChangeWatchedFiles)
