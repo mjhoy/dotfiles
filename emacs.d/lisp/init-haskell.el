@@ -10,5 +10,6 @@
   )
 
 (add-hook 'haskell-mode-hook #'mjhoy/setup-haskell-mode)
+(remove-hook 'haskell-mode-hook #'interactive-haskell-mode)
 
 (provide 'init-haskell)
