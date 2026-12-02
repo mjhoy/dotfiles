@@ -111,7 +111,6 @@
 (require 'init-xml)
 (require 'init-css)
 (require 'init-term)
-(require 'init-gpt)
 (require 'init-folding)
 (require 'init-avy)
 (require 'init-ledger)
