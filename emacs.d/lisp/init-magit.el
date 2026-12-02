@@ -58,4 +58,11 @@ to the current org clock, if one exists."
 
 (add-hook 'git-commit-mode-hook #'mjhoy/git-commit-hook)
 
+(defun mjhoy/forge-browse-new-pullreq (value &rest _)
+  (when-let* ((url (alist-get 'html_url value))
+              ((string-match-p "/pull/[0-9]+\\'" url)))
+    (browse-url url)))
+
+(add-hook 'forge-post-submit-callback-hook #'mjhoy/forge-browse-new-pullreq)
+
 (provide 'init-magit)
