@@ -7,53 +7,190 @@
 set -euo pipefail
 
 usage() {
-    echo "Usage: org-query <command> [tags]"
+    echo "Usage: org-query <command> [args]"
     echo ""
-    echo "Commands:"
+    echo "Read commands:"
     echo "  todos      All entries"
-    echo "  active     Active entries (TODO, NEXT, REVIEW, DEPLOY)"
+    echo "  active     Active entries (TODO, NEXT, DOING, REVIEW, DEPLOY)"
     echo "  next       Only NEXT entries"
     echo "  scheduled  Only entries with a SCHEDULED date"
     echo "  deadlines  Only entries with a DEADLINE date"
     echo ""
-    echo "Tags (optional):"
-    echo "  Comma-separated list of tags to filter by (e.g., work,home)"
-    echo "  Entries matching ANY of the tags will be included"
+    echo "  Each takes an optional comma-separated list of tags to filter by"
+    echo "  (e.g., work,home). Entries matching ANY of the tags are included."
     echo ""
-    echo "Output is JSON."
+    echo "Body commands (file must be one of org-agenda-files):"
+    echo "  show <file> <line> <heading>"
+    echo "      Print the entry with its raw body text as \"body\"."
+    echo "  append-body <file> <line> <heading> <text>"
+    echo "      Append text to the end of the body."
+    echo "  replace-body <file> <line> <heading> <old> <new>"
+    echo "      Replace <old>, which must occur exactly once in the body."
+    echo "  Run show before editing an entry."
+    echo ""
+    echo "Write commands (file must be one of org-agenda-files):"
+    echo "  set-state <file> <line> <heading> <state> [reason] [--from <state>]"
+    echo "      Set the state: TODO, NEXT, DOING, REVIEW, DEPLOY, or WAIT. The"
+    echo "      reason is logged with the change; WAIT requires one. With"
+    echo "      --from, fail unless the entry is currently in that state."
+    echo "  add-note <file> <line> <heading> <text>"
+    echo "      Add a note to the entry's LOGBOOK."
+    echo "  add-todo <heading> [--tags a,b] [--body text] [--file path]"
+    echo "      Append a TODO entry (default file: org-default-notes-file)."
+    echo ""
+    echo "  <line> and <heading> come from a query. A write fails if the"
+    echo "  heading at that line does not match; re-query and retry."
+    echo ""
+    echo "Output is JSON: an array for read commands, the affected entry for"
+    echo "write commands."
     exit 1
+}
+
+die() {
+    echo "Error: $*" >&2
+    exit 1
+}
+
+elisp_quote() {
+    local s=$1
+    s=${s//\\/\\\\}
+    s=${s//\"/\\\"}
+    elisp_string="\"$s\""
+}
+
+elisp_quote_path() {
+    local p=$1
+    [[ $p == /* ]] || p="$PWD/$p"
+    elisp_quote "$p"
+}
+
+require_line() {
+    [[ $1 =~ ^[1-9][0-9]*$ ]] || die "line must be a positive integer: $1"
 }
 
 if [[ $# -lt 1 ]]; then
     usage
 fi
 
-query_type=""
-tags=""
+command="$1"
+shift
 
-case "$1" in
+case "$command" in
     todos|active|next|scheduled|deadlines)
-        query_type="$1"
+        elisp_quote "$command"
+        elisp_call="(org-query-json! $elisp_string"
+        if [[ $# -ge 1 && -n "$1" ]]; then
+            elisp_quote "$1"
+            elisp_call="$elisp_call $elisp_string"
+        fi
+        elisp_call="$elisp_call)"
+        ;;
+    set-state)
+        [[ $# -ge 4 ]] || usage
+        require_line "$2"
+        elisp_quote_path "$1"; q_file=$elisp_string
+        elisp_quote "$3"; q_heading=$elisp_string
+        elisp_quote "$4"; q_state=$elisp_string
+        line="$2"
+        shift 4
+        q_reason="nil"
+        q_from="nil"
+        have_reason=""
+        while [[ $# -gt 0 ]]; do
+            if [[ "$1" == "--from" ]]; then
+                [[ $# -ge 2 ]] || die "--from needs a value"
+                elisp_quote "$2"; q_from=$elisp_string
+                shift 2
+            elif [[ -z "$have_reason" ]]; then
+                elisp_quote "$1"; q_reason=$elisp_string
+                have_reason=1
+                shift
+            else
+                usage
+            fi
+        done
+        elisp_call="(org-query-set-state! $q_file $line $q_heading $q_state $q_reason $q_from)"
+        ;;
+    add-note)
+        [[ $# -eq 4 ]] || usage
+        require_line "$2"
+        elisp_quote_path "$1"; q_file=$elisp_string
+        elisp_quote "$3"; q_heading=$elisp_string
+        elisp_quote "$4"; q_text=$elisp_string
+        elisp_call="(org-query-add-note! $q_file $2 $q_heading $q_text)"
+        ;;
+    show)
+        [[ $# -eq 3 ]] || usage
+        require_line "$2"
+        elisp_quote_path "$1"; q_file=$elisp_string
+        elisp_quote "$3"; q_heading=$elisp_string
+        elisp_call="(org-query-show! $q_file $2 $q_heading)"
+        ;;
+    append-body)
+        [[ $# -eq 4 ]] || usage
+        require_line "$2"
+        elisp_quote_path "$1"; q_file=$elisp_string
+        elisp_quote "$3"; q_heading=$elisp_string
+        elisp_quote "$4"; q_text=$elisp_string
+        elisp_call="(org-query-append-body! $q_file $2 $q_heading $q_text)"
+        ;;
+    replace-body)
+        [[ $# -eq 5 ]] || usage
+        require_line "$2"
+        elisp_quote_path "$1"; q_file=$elisp_string
+        elisp_quote "$3"; q_heading=$elisp_string
+        elisp_quote "$4"; q_old=$elisp_string
+        elisp_quote "$5"; q_new=$elisp_string
+        elisp_call="(org-query-replace-body! $q_file $2 $q_heading $q_old $q_new)"
+        ;;
+    add-todo)
+        [[ $# -ge 1 ]] || usage
+        heading="$1"
+        shift
+        tags=""
+        body=""
+        file=""
+        while [[ $# -gt 0 ]]; do
+            case "$1" in
+                --tags|--body|--file)
+                    [[ $# -ge 2 ]] || die "$1 needs a value"
+                    case "$1" in
+                        --tags) tags="$2" ;;
+                        --body) body="$2" ;;
+                        --file) file="$2" ;;
+                    esac
+                    shift 2
+                    ;;
+                *)
+                    die "Unknown option: $1"
+                    ;;
+            esac
+        done
+        argn=0
+        elisp_quote "$heading"; elisp_call="(org-query-add-todo! $elisp_string"
+        for value in "$tags" "$body" "$file"; do
+            argn=$((argn + 1))
+            if [[ -n "$value" ]]; then
+                if [[ $argn -eq 3 ]]; then
+                    elisp_quote_path "$value"
+                else
+                    elisp_quote "$value"
+                fi
+                elisp_call="$elisp_call $elisp_string"
+            else
+                elisp_call="$elisp_call nil"
+            fi
+        done
+        elisp_call="$elisp_call)"
         ;;
     -h|--help|help)
         usage
         ;;
     *)
-        echo "Unknown command: $1" >&2
+        echo "Unknown command: $command" >&2
         usage
         ;;
 esac
-
-if [[ $# -ge 2 ]]; then
-    tags="$2"
-fi
-
-# Build the elisp call
-if [[ -n "$tags" ]]; then
-    elisp_call="(org-query-json! \"$query_type\" \"$tags\")"
-else
-    elisp_call="(org-query-json! \"$query_type\")"
-fi
 
 if ! file=$(emacsclient --eval "$elisp_call" 2>&1); then
     if echo "$file" | grep -q "can't find socket"; then
@@ -67,8 +204,8 @@ fi
 file=$(echo "$file" | tr -d '"')
 
 if [[ -f "$file" ]]; then
+    trap 'rm -f "$file"' EXIT
     cat "$file"
-    rm -f "$file"
 else
     echo "Error: output not a file path" >&2
     echo "Got: $file" >&2

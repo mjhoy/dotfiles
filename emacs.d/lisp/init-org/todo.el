@@ -3,13 +3,14 @@
 (setopt org-log-note-clock-out nil)
 
 (setopt org-todo-keywords
-      '((sequence "TODO(t!)" "REVIEW(r!)" "NEXT(n!)" "DEPLOY(y!)" "|" "DONE(d!)")
+      '((sequence "TODO(t!)" "REVIEW(r!)" "NEXT(n!)" "DOING(g!)" "DEPLOY(y!)" "|" "DONE(d!)")
         (sequence "WAIT(w@/!)" "HOLD(h@/!)" "|" "CANCELED(c@!)")))
 
 (setopt org-todo-keyword-faces
       (quote (("TODO" :foreground "red" :weight bold)
               ("NEXT" :foreground "green" :weight bold)
               ("REVIEW" :foreground "blue" :weight bold)
+              ("DOING" :foreground "dark orange" :weight bold)
               ("DEPLOY" :foreground "medium sea green" :weight bold)
               ("DONE" :foreground "forest green" :weight bold)
               ("WAIT" :foreground "orange" :weight bold)
