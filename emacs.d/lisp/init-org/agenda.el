@@ -60,7 +60,7 @@
                     ((org-agenda-skip-function
                       '(org-agenda-skip-entry-if 'deadline))
                      (org-deadline-warning-days 0)))
-            (todo "NEXT|REVIEW|DEPLOY"
+            (todo "NEXT|DOING|REVIEW|DEPLOY"
                   ((org-agenda-skip-function
                     '(org-agenda-skip-entry-if 'deadline 'scheduled))
                    (org-agenda-prefix-format "  %i %-12:c [%e] ")
