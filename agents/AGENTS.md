@@ -15,8 +15,11 @@ Do not query production, and do not use stored credentials or connections for
 cloud accounts, clusters, databases, or data warehouses, unless I ask. If the
 work needs production data, write a brief for another agent that I can hand over.
 
-For the main agent only: once requirements are clear, delegate substantial
-implementation and verification work to a faster, lower-cost model. Use Opus for
-implementation and Sonnet for reading and search. Subagents should not
-themselves delegate. Put the rules that apply to the work in the subagent's
-brief.
+I usually run Fable as the main agent. When the main agent is Fable, it settles
+requirements and design and can make small edits itself. Once a larger
+implementation is specified, hand it to an Opus subagent, which also runs the
+tests; read the diff before reporting. Use Sonnet for reading and search. Put
+the rules that apply to the work in the subagent's brief. Subagents do not
+delegate.
+
+When the main agent is Opus or smaller, delegate only reading and search.
