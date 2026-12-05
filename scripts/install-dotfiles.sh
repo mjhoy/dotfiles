@@ -59,6 +59,8 @@ lns "$(pwd)/nix/nix.conf" "$HOME/.config/nix/nix.conf"
 
 mkdir -p "$HOME/.config/fish"
 lns "$(pwd)/fish/config.fish" "$HOME/.config/fish/config.fish"
+mkdir -p "$HOME/.config/fish/functions"
+lns "$(pwd)/fish/functions/nvm.fish" "$HOME/.config/fish/functions/nvm.fish"
 
 mkdir -p "$HOME/.codex"
 lns "$(pwd)/agents/AGENTS.md" "$HOME/.codex/AGENTS.md"
