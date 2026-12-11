@@ -17,7 +17,7 @@
 (global-set-key (kbd "C-c o w") (openo "work/" t))
 (global-set-key (kbd "C-c o o") (openo ".org" t))
 
-(global-set-key (kbd "C-c o c") (fni (org-clock-jump-to-current-clock)))
+(global-set-key (kbd "C-c o c") 'org-clock-goto)
 (global-set-key (kbd "C-c o C") 'org-contacts)
 
 (provide 'init-org/shortcuts)
