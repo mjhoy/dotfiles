@@ -148,7 +148,8 @@ Limits that apply to you and to every subagent:
    checked, what is left for me to verify, files resolved by hand, how a
    check failed. Skip the body when the reason already says it all. Say in
    the body if the criteria came from Linear. Do not say anywhere whether the
-   work is committed, since that changes later; the one exception is a merge.
+   work is committed, since the `wip` commit comes later and I rewrite it; the
+   one exception is a merge.
 
    Pass `--from DOING` on each `set-state`, so an entry I moved by hand in the
    meantime is not overwritten; if it fails, tell me what you would have
@@ -177,20 +178,23 @@ Limits that apply to you and to every subagent:
 
    Never set `DONE`. I close entries.
 7. Tell me in one line: the heading, the branch if any, and the outcome.
-8. Continue or stop. Run `org-query next agent` again.
-   - Queue empty: leave any changes uncommitted on the entry's branch for me.
-     Under `/loop`, check again in 5 minutes, repeating this step; say nothing
-     on an empty check. After an hour of empty checks in a row, say so and
-     end the loop. Run on its own, say the queue is empty and stop.
-   - Another entry is waiting and the repo has changes: if the repo is still
-     on the branch of the entry you last worked, commit them there so
-     the next entry starts clean. `git add -A`, then commit with the message
-     `wip` and nothing else. Do this whatever the outcome; a failed attempt is
-     kept on its branch, not reverted. Never push. If the commit fails, for
-     example on a pre-commit hook, do not bypass it; tell me and end the loop.
-     If the repo is on any other branch, I have been working there; change
-     nothing, tell me, and end the loop.
-   - Then go to step 1.
+8. Commit, then continue or stop.
+   - If the repo has changes and is on a branch you switched to for an entry
+     in step 3, commit them there: `git add -A`, then commit with the message
+     `wip` and nothing else. Do this whether or not another entry is waiting,
+     and whatever the outcome; a failed attempt is kept on its branch, not
+     reverted. Never push. If the commit fails, for example on a pre-commit
+     hook, do not bypass it; tell me and end the loop.
+   - If the repo has changes and is on any other branch, they are mine: never
+     commit them. This covers a read-only `investigate` entry and a branch I
+     switched to while you worked.
+   - Run `org-query next agent` again.
+   - Queue empty: under `/loop`, check again in 5 minutes, repeating this
+     step; say nothing on an empty check. After an hour of empty checks in a
+     row, say so and end the loop. Run on its own, say the queue is empty and
+     stop.
+   - Another entry is waiting: if the repo still has changes, change nothing,
+     tell me, and end the loop. Otherwise go to step 1.
 
    Whenever you stop or end the loop:
    - An entry must not be left in `DOING`; record an outcome first. The one
