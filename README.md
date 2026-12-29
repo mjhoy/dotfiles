@@ -82,4 +82,9 @@ git config --local diff.ignoreSubmodules untracked
 
 ## License
 
-MIT. See included LICENSE file.
+MIT unless noted. See included LICENSE file.
+
+`emacs.d/lisp/scala-ts-mode.el` is forked from [scala-ts-mode][scala-ts-mode]
+and is GPL-3.0-or-later.
+
+[scala-ts-mode]: https://github.com/KaranAhlawat/scala-ts-mode
