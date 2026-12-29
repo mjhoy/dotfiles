@@ -167,3 +167,6 @@
 [submodule "yasnippet"]
 	path = emacs.d/lib/yasnippet
 	url = https://github.com/joaotavora/yasnippet
+[submodule "dumb-jump"]
+	path = emacs.d/lib/dumb-jump
+	url = https://github.com/jacktasia/dumb-jump

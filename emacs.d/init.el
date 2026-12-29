@@ -90,6 +90,7 @@
 (require 'init-magit)
 (require 'init-diff-hl)
 (require 'init-eglot)
+(require 'init-dumb-jump)
 (require 'init-scheme)
 (require 'init-ruby)
 (require 'init-python)
