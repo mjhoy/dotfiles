@@ -9,6 +9,8 @@
 ;; Keywords: emacs, scala, languages, tree-sitter, scala-ts-mode
 ;; URL: https://github.com/KaranAhlawat/scala-ts-mode
 
+;; Modified by Michael Hoy from upstream commit a1f2586.
+
 ;; This program is free software; you can redistribute it and/or modify
 ;; it under the terms of the GNU General Public License as published by
 ;; the Free Software Foundation, either version 3 of the License, or
@@ -460,14 +462,17 @@ By default they look like immutable values.  To set them apart, as
 If point is in \"indented_block\" move it at the beginning of the
 block.  End search as soon as either \"indented_block\" is found
 or node matching `treesit-defun-type-regexp' is found."
-  (let* ((pred (lambda (node)
-                 (let ((type (treesit-node-type node)))
-                   (or
-                    (string= "indented_block" type)
-                    (string-match-p treesit-defun-type-regexp type)))))
-         (node (treesit-parent-until (treesit-node-at (point)) pred t)))
-    (when (string= "indented_block" (treesit-node-type node))
-      (goto-char (treesit-node-start node)))))
+  (when (derived-mode-p 'scala-ts-mode)
+    (let* ((pred (lambda (node)
+                   (let ((type (treesit-node-type node)))
+                     (or
+                      (string= "indented_block" type)
+                      (string-match-p treesit-defun-type-regexp type)))))
+           (node (treesit-parent-until (treesit-node-at (point)) pred t)))
+      (when (string= "indented_block" (treesit-node-type node))
+        (goto-char (treesit-node-start node))))))
+
+(advice-add 'treesit-beginning-of-defun :before #'scala-ts--move-out-of-indented-block)
 ;; END
 
 (defvar scala-ts--indent-rules
@@ -587,17 +592,14 @@ Return nil if there is no name or if NODE is not a defun node."
          "object_definition"
          "full_enum_case"
          "simple_enum_case"
-         "function_definition")
+         "function_definition"
+         "function_declaration")
      (treesit-node-text
       (treesit-node-child-by-field-name node "name")
       t))
     ("val_definition"
      (treesit-node-text
       (treesit-node-child-by-field-name node "pattern")
-      t))
-    ("function_declaration"
-     (treesit-node-text
-      (treesit-node-child node 0)
       t))))
 
 ;;;###autoload
@@ -643,9 +645,7 @@ Return nil if there is no name or if NODE is not a defun node."
                   ("Enum" "\\`enum_definition\\'" nil nil)
                   ("Object" "\\`object_definition\\'" nil nil)
                   ("Function" "\\`function_definition\\'" nil nil)
-                  ("Definition" "\\`function_declaration'" nil nil)))
-
-    (advice-add 'treesit-beginning-of-defun :before #'scala-ts--move-out-of-indented-block)
+                  ("Definition" "\\`function_declaration\\'" nil nil)))
 
     (treesit-major-mode-setup)))
 
