@@ -36,8 +36,12 @@
           name = "devEnv";
           paths = import ./nix/packages.nix pkgs;
         };
+        workEnv = pkgs.buildEnv {
+          name = "workEnv";
+          paths = [ devEnv ] ++ import ./nix/work-packages.nix pkgs;
+        };
       in {
-        inherit devEnv;
+        inherit devEnv workEnv;
         emacs30 = basePkgs.myEmacs;
         emacs31 = myEmacs31;
         default = devEnv;

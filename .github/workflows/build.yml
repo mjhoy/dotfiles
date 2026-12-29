@@ -24,7 +24,7 @@ jobs:
         name: mjhoy
         signingKey: '${{ secrets.CACHIX_SIGNING_KEY }}'
         extraPullNames: nix-community
-    - run: nix build .#devEnv
+    - run: nix build .#workEnv
     - name: Run Emacs org-mode tests
       run: |
         export PATH="./result/bin:$PATH"
