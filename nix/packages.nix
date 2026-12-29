@@ -40,6 +40,7 @@ pkgs: with pkgs; [
   texinfo
   tmux
   tree
+  vim
   watch
   wget
   yq

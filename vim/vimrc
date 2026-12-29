@@ -4,6 +4,7 @@
 
 " This option goes first because it may have side-effects.
 set nocompatible
+set nomodeline
 
 " Common-sense stuff
 " ------------------

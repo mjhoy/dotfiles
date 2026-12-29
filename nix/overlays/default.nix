@@ -27,6 +27,16 @@ final: prev: {
     packages = with final.rPackages; [ ggplot2 lubridate plyr ];
   };
   libmikey = final.callPackage ../pkgs/libmikey {};
+  # Remove once nixpkgs-25.11-darwin ships vim >= 9.2.1608 (GHSA-f7c2-f595-5frh).
+  vim = prev.vim.overrideAttrs (_: rec {
+    version = "9.2.1617";
+    src = prev.fetchFromGitHub {
+      owner = "vim";
+      repo = "vim";
+      rev = "v${version}";
+      hash = "sha256-FzxxV3NYmGqQvAAHfrvnRpC3COAXzJUmZD7f+QGllu0=";
+    };
+  });
   myCacert = prev.cacert.override {
     blacklist = [
       "Comodo AAA Services root"
