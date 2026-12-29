@@ -5,6 +5,20 @@
 ;; needs to be set before org is loaded.
 (setopt org-export-backends '(ascii html md latex odt))
 
+;; Fix for a strange font-face race condition that seems to cause an intermittent crash.
+;; If these are not set, org-agenda will make some `char-displayable-p` calls which runs
+;; some C functions around font lookups that cause segfaults.
+;; https://debbugs.gnu.org/cgi/bugreport.cgi?bug=82169
+;; TODO: remove once on Emacs 31.2, which has the fix.
+(setopt org-agenda-block-separator ?─)
+(setopt org-agenda-time-grid
+        '((daily today require-timed)
+          (800 1000 1200 1400 1600 1800 2000)
+          " ┄┄┄┄┄ "
+          "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄"))
+(setopt org-agenda-current-time-string
+        "← now ───────────────────────────────────────────────")
+
 (require 'org)
 (require 'org-id)
 (require 'org-clock)
