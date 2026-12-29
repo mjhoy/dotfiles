@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'init-eglot)
 ;; for eglot support, see: https://github.com/joaotavora/eglot/issues/825
 

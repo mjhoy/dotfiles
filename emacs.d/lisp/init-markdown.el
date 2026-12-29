@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'markdown-mode)
 
 (defun mjhoy/setup-markdown-mode ()

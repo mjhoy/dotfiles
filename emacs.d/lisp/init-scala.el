@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'scala-ts-mode)
 (require 'sbt-mode)
 (require 'init-eglot)

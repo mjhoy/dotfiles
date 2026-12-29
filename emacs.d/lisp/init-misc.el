@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'sensitive-mode)
 (require 'mjhoy-misc)
 (require 'init-basic)

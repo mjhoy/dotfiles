@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (setopt org-confirm-babel-evaluate t)
 
 (require 'org-tempo)

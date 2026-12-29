@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'dired)
 
 (setopt dired-listing-switches "-laGh")

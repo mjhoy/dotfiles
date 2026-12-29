@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'orderless)
 
 (setopt completion-styles '(orderless basic)

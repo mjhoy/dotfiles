@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'flycheck)
 
 (add-hook 'js-mode-hook   #'flycheck-mode)

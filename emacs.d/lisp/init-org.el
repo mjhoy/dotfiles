@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'init-basic)
 
 ;; needs to be set before org is loaded.

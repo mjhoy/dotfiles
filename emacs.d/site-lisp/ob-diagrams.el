@@ -1,4 +1,4 @@
-;;; ob-gnuplot.el --- org-babel functions for diagrams evaluation
+;;; ob-gnuplot.el --- org-babel functions for diagrams evaluation -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2013 Daniel Bergey
 

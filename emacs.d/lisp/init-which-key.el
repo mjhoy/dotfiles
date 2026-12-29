@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'which-key)
 
 ;; TODO: Remove this package when I switch to emacs 30.

@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (setopt org-enforce-todo-dependencies t)
 (setopt org-log-done 'time)
 (setopt org-log-note-clock-out nil)

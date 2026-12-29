@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (defun mjhoy/ansi-term-dwim (&optional name)
   "Start a new bash ansi-term and do what I mean.
 

@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'diminish)
 
 (eval-after-load "projectile"

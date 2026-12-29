@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (defun mjhoy/setup-go-mode ()
   "My setup for go-mode."
   (eglot-ensure)

@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'org-id)
 
 (defun mjhoy/current-journal-file ()

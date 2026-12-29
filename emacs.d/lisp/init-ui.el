@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (if macos
     (set-face-attribute 'default nil :font "Intel One Mono")
   (set-face-attribute 'default nil :family "Ubuntu Mono"))

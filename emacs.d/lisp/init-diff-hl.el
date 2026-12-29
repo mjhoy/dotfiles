@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'init-magit)
 (require 'diff-hl)
 

@@ -1,4 +1,4 @@
-;;; mjhoy-misc.el --- Misc functions for mjhoy that don't fit elsewhere
+;;; mjhoy-misc.el --- Misc functions for mjhoy that don't fit elsewhere -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 

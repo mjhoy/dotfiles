@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'init-flycheck)
 
 (setopt rust-mode-treesitter-derive t)    ; use treesitter grammar

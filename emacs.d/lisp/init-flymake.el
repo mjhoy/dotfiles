@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'flymake)
 
 (define-key flymake-mode-map (kbd "M-n") 'flymake-goto-next-error)

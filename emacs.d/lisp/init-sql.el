@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (defun mjhoy/mysql-scratch ()
   "Create a new scratch buffer set up for mysql"
   (interactive)

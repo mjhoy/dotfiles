@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'init-web-mode)
 (require 'init-eglot)
 

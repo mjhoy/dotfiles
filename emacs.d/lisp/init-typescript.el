@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'web-mode)
 (require 'init-flycheck)
 (require 'init-eglot)

@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'project)
 (require 'subr-x)
 (require 'vc)

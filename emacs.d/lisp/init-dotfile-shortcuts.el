@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (defun mjhoy/find-init-file (arg)
   "Open a consult minibuffer session ready to find an init file."
   (interactive "P")

@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (setopt js-indent-level 2)
 (setopt js2-mode-show-parse-errors nil)
 (setopt js2-mode-show-strict-warnings nil)

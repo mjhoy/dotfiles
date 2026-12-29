@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (setopt c-default-style "linux")
 (setopt c-basic-offset 4)
 

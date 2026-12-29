@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (setopt scss-compile-at-save nil)
 (setopt css-indent-offset 2)
 

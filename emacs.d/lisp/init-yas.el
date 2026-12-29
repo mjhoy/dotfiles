@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'yasnippet)
 (yas-reload-all)
 

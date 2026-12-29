@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'vundo)
 
 (setopt vundo-glyph-alist vundo-unicode-symbols)

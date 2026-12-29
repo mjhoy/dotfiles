@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'ef-themes)
 
 (defvar mjhoy/current-theme nil

@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'consult)
 
 ;; Original: switch-to-buffer

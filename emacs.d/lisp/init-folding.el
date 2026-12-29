@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t; -*-
 ;; yafolding
 ;;
 ;; C-RET: toggle element

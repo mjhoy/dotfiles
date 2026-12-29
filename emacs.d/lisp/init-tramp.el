@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'tramp)
 
 ;; disable auto save in tramp mode

@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'mu4e)
 
 (setopt mu4e-modeline-support nil)

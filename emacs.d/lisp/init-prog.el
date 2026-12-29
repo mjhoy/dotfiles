@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t; -*-
 ;; General prog-mode stuff
 
 (defun mjhoy/prog-mode-hook ()

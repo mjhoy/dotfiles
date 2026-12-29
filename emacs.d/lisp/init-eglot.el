@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'eglot)
 
 (add-to-list 'eglot-ignored-server-capabilities

@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'protobuf-mode)
 
 (defun mjhoy/setup-protobuf-mode ()

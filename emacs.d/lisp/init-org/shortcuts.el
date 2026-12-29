@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (defun mjhoy/open-org-notebook (filename &optional use-completion)
   (if use-completion
       (consult-fd org-directory (concat filename "# "))

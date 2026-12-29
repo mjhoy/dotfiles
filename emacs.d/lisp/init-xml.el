@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (defun xml-pretty-print (beg end &optional arg)
   "Reformat the region between BEG and END.
     With optional ARG, also auto-fill."

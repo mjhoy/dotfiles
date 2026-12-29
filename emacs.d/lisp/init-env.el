@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t; -*-
 ;; nixos:
 ;;
 ;; emacs (when launched from the gui/xmonad) does not seem to connect

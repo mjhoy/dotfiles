@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'cape)
 
 (add-to-list 'completion-at-point-functions #'cape-dict)

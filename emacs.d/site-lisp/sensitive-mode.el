@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t; -*-
 ;; see: http://anirudhsasikumar.net/blog/2005.01.21.html
 (define-minor-mode sensitive-mode
   "Disable backup creation and auto saving."

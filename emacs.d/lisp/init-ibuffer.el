@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'ibuffer-vc)
 (add-hook 'ibuffer-hook
           (lambda ()

@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (defconst autosaves-directory
   (expand-file-name "autosaves/"
                     user-emacs-directory))

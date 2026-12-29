@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (setopt org-agenda-files
       (mapcar
        (function (lambda (f) (file-truename (concat org-directory f))))

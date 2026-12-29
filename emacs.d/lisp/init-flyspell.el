@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'flyspell)
 
 (setopt flyspell-issue-message-flag nil)

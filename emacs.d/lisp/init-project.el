@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'project)
 
 (global-set-key (kbd "C-c p p") 'project-switch-project)

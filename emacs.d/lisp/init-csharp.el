@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (defun mjhoy/setup-csharp-mode ()
   "My setup for csharp-mode."
   (eglot-ensure)

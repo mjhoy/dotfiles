@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (add-to-list 'auto-mode-alist '("\\.yml\\'" . yaml-ts-mode))
 
 (defun mjhoy/setup-yaml-mode ()

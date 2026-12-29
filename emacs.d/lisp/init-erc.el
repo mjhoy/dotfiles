@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 (require 'erc)
 (require 'init-basic)
 (require 'erc-truncate)
