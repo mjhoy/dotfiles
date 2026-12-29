@@ -2,7 +2,7 @@
 name: review-pr-comments
 description: Address PR review comments one by one with commits in between.
 argument-hint: [PR number] (optional - defaults to current branch's PR)
-allowed-tools: [Bash, Read, TodoWrite, AskUserQuestion, Edit, Write, Grep, Glob]
+allowed-tools: [Bash, Read, AskUserQuestion, Edit, Write]
 ---
 
 # Review comments
@@ -36,9 +36,13 @@ Work through the review comments on a PR, one at a time.
 
 2. Number and list every unresolved comment, including those from bot
    reviewers. Group comments that touch the same code. Do not drop a comment
-   as "no action" without saying so.
+   as "no action" without saying so. For each, say in a sentence what the
+   reviewer wants, naming the file and symbol, and keep calling it that; a
+   bare number or letter is easy to lose track of.
 3. Start on the first one without asking which to do. After each, stop and
    wait for me to review and commit.
+   - Before the first edit, run `git status`. If a merge or rebase is in
+     progress, or the tree has uncommitted changes, say so and wait.
    - Do what the comment asks, no more.
    - If a suggestion changes behaviour or removes code, explain the
      consequence before applying it.

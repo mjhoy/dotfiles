@@ -11,7 +11,9 @@ to triage; default `work`.
 1. Gather. Run these in parallel; this step only reads.
    - `org-query active <tag>`, then `show` each entry for its body.
    - Linear issues assigned to me that are not done or canceled, with their
-     priority, status, and due date.
+     priority, status, and due date. Fetch them one state type at a time
+     (`started`, `unstarted`, `backlog`, `triage`) with a limit of 100; one
+     call for everything overflows into a file.
 2. Investigate each org entry. Find out enough to say what it would take:
    - What it refers to. Check for work code in repos under `~/work`.
    - Whether it is still true. Flag an entry as possibly stale if the code or

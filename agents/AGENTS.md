@@ -8,7 +8,8 @@ to switch branches.
 Do not post comments, PR descriptions, or other forms of communication unless I
 ask you to. Do not git push, or merge a PR.
 
-Start with the simplest design. Before adding a mechanism, find how the codebase
+Start with the simplest design, scoped to the case at hand. Do not widen shared
+code for cases I did not raise. Before adding a mechanism, find how the codebase
 already does it.
 
 Do not query production, and do not use stored credentials or connections for

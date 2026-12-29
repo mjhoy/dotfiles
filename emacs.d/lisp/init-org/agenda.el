@@ -72,6 +72,9 @@
                      (org-agenda-skip-function
                       '(org-agenda-skip-entry-if 'nottodo '("TODO" "NEXT")))
                      (org-agenda-overriding-header "\nDeadlines")))
+            (todo "WAIT|HOLD"
+                  ((org-agenda-prefix-format "  %i %-12:c [%e] ")
+                   (org-agenda-overriding-header "\nWaiting\n")))
             (tags "inbox"
                   ((org-agenda-prefix-format "  %?-12t% s")
                    (org-agenda-overriding-header "\nInbox\n")))

@@ -76,7 +76,9 @@ Limits that apply to you and to every subagent:
      `set-state TODO "<branch> has diverged from origin" --from DOING`, and go
      to step 8.
    - Otherwise create it from the repo's default branch on origin, not from
-     whatever is checked out.
+     whatever is checked out. If the body has a `Base:` line naming a branch,
+     create it from that branch instead, and say in the outcome that it is
+     stacked on it.
    - If the criteria ask for the default branch to be merged in, start the
      merge yourself: `git merge` the default branch from origin. If it
      finishes without conflicts, skip step 4.
@@ -96,6 +98,12 @@ Limits that apply to you and to every subagent:
      person can answer or access you are not allowed to use, stop and say
      exactly what is needed and from whom.
    - Report what changed, what was found, and anything left undone.
+
+   When you start the subagent, also start a 30-minute timer (a background
+   `sleep 1800`). If it ends before the subagent reports, do not keep
+   waiting: ask the subagent where it is, and if it does not answer, stop it
+   and check what is in the working tree as its result. Stop the timer when
+   the subagent reports.
 
    For a `code` entry, add: work only in that repo, on the current branch.
    Where a merge is in progress, add: resolve the conflicted files and change
