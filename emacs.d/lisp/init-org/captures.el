@@ -108,7 +108,7 @@ see: %a\n")
           ("c" "Clock" item (clock)
            "%?\n%U\n%a")
           ("e" "Event"
-           entry (file+olp+datetree (lambda () (concat org-directory "agenda.org")) "Events")
+           entry (file+olp+datetree (lambda () (concat mjhoy/personal-org-directory "agenda.org")) "Events")
            "* %?
 <%<%Y-%m-%d %a %H:00>>
 
@@ -124,5 +124,17 @@ see %a\n" :time-prompt t)
            plain (file mjhoy/current-journal-file)
            "* %<%H:%M> Week in review (%<%U>)\n%U\n%?\n** Programming\n** People\n** Job\n** Climbing\n** House\n")
           ))
+
+(when (bound-and-true-p mjhoy/work-org-p)
+  (setopt org-capture-templates
+          (append
+           org-capture-templates
+           `(("p" "Personal")
+             ("pt" "Todo"
+              entry (file+headline ,(concat mjhoy/personal-org-directory "projects.org") "general")
+              ,(nth 4 (assoc "t" org-capture-templates)))
+             ("pi" "Inbox"
+              entry (file ,(concat mjhoy/personal-org-directory "inbox.org"))
+              ,(nth 4 (assoc "i" org-capture-templates)))))))
 
 (provide 'init-org/captures)

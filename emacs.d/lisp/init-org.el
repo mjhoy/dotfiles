@@ -31,7 +31,20 @@
 
 (setopt org-startup-indented t)
 
-(setopt org-directory "~/org/")
+(defvar mjhoy/personal-org-directory "~/org/")
+
+(setopt org-directory
+        (if (file-directory-p "~/work-org/")
+            "~/work-org/"
+          mjhoy/personal-org-directory))
+
+(defvar mjhoy/work-org-p
+  (not (equal org-directory mjhoy/personal-org-directory)))
+
+(when mjhoy/work-org-p
+  (setopt org-id-extra-files
+          (list (concat mjhoy/personal-org-directory "projects.org")
+                (concat mjhoy/personal-org-directory "inbox.org"))))
 
 (setopt org-default-notes-file (concat org-directory "inbox.org"))
 

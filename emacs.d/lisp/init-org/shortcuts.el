@@ -1,9 +1,14 @@
 ;;; -*- lexical-binding: t; -*-
 
 (defun mjhoy/open-org-notebook (filename &optional use-completion)
-  (if use-completion
-      (consult-fd org-directory (concat filename "# "))
-    (find-file (concat org-directory filename))))
+  (let ((directory
+         (if (and (not (file-exists-p (concat org-directory filename)))
+                  (file-exists-p (concat mjhoy/personal-org-directory filename)))
+             mjhoy/personal-org-directory
+           org-directory)))
+    (if use-completion
+        (consult-fd directory (concat filename "# "))
+      (find-file (concat directory filename)))))
 
 (defmacro openo (&rest forms)
   `(fni (mjhoy/open-org-notebook ,@forms)))

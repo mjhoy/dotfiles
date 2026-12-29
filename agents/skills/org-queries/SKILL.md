@@ -3,10 +3,10 @@ name: org-queries
 description: How to query my personal org files.
 ---
 
-For my personal TODO tracking, I use emacs org-mode. The files live in the ~/org
-directory. For ease of use, I have a script named `org-query` that hits my
-running emacs instance and produces structured json output for common
-queries.
+For my TODO tracking, I use emacs org-mode. Work files live in ~/work-org, which
+exists only on my work laptop; personal files live in ~/org. For ease of use, I
+have a script named `org-query` that hits my running emacs instance and produces
+structured json output for common queries.
 
 All queries run against files defined in `org-agenda-files`.
 
@@ -120,7 +120,7 @@ The same heading-mismatch rule applies; re-query and retry.
 `org-query` does not follow links. `[[id:<UUID>][text]]` points at the entry
 whose `ID` property is that UUID. If the entry is a todo, select it from a
 query: `org-query todos | jq '.[] | select(.id == "<UUID>")'`. Otherwise find
-it with `grep -rn ':ID: *<UUID>' ~/org`; the entry is the nearest heading above
+it with `grep -rn ':ID: *<UUID>' ~/work-org ~/org`; the entry is the nearest heading above
 that line.
 
 Emacs wraps long lines in any text you write (bodies, notes, reasons), so do

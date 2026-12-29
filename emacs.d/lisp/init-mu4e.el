@@ -99,9 +99,9 @@
 (define-key mu4e-main-mode-map "n" 'next-line)
 (define-key mu4e-main-mode-map "p" 'previous-line)
 
-(if (boundp 'org-directory)
+(if (boundp 'mjhoy/personal-org-directory)
     (progn
-      (setopt mu4e-org-contacts-file (concat org-directory "contacts.org"))
+      (setopt mu4e-org-contacts-file (concat mjhoy/personal-org-directory "contacts.org"))
       (add-to-list 'mu4e-headers-actions
                    '("org-contact-add" . mu4e-action-add-org-contact) t)
       (add-to-list 'mu4e-view-actions

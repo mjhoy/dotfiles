@@ -2,19 +2,35 @@
 
 (setopt org-agenda-files
       (mapcar
-       (function (lambda (f) (file-truename (concat org-directory f))))
-       (list "inbox.org"                ; anything not yet organized
-             "agenda.org"               ; scheduled/deadlines
-             "dates.org"                ; upcoming dates
-             "projects.org"             ; stuff i'm working on
-             "finance.org"              ; personal finances
-             "people.org"               ; 1:1s and people management
-             )))
+       'file-truename
+       (seq-filter
+        'file-exists-p
+        (append
+         (mapcar
+          (function (lambda (f) (concat org-directory f)))
+          (list "inbox.org"                ; anything not yet organized
+                "agenda.org"               ; scheduled/deadlines
+                "dates.org"                ; upcoming dates
+                "projects.org"             ; stuff i'm working on
+                "finance.org"              ; personal finances
+                "people.org"               ; 1:1s and people management
+                ))
+         (when mjhoy/work-org-p
+           (list (concat mjhoy/personal-org-directory "agenda.org")
+                 (concat mjhoy/personal-org-directory "dates.org")))))))
 
 (setopt org-refile-targets
-        `((,(concat org-directory "projects.org") :level . 1)
-          (,(concat org-directory "people.org") :maxlevel . 1)
-          (,(concat org-directory "blog-drafts.org") :level . 1)))
+        (seq-filter
+         (lambda (target) (file-exists-p (car target)))
+         `((,(concat org-directory "projects.org") :level . 1)
+           (,(concat org-directory "people.org") :maxlevel . 1)
+           (,(concat org-directory "blog-drafts.org") :level . 1)
+           ,@(when mjhoy/work-org-p
+               `((,(concat mjhoy/personal-org-directory "projects.org") :level . 1))))))
+
+(when mjhoy/work-org-p
+  (setopt org-refile-use-outline-path 'full-file-path)
+  (setopt org-outline-path-complete-in-steps nil))
 
 (setopt org-agenda-span 'day)
 
@@ -24,7 +40,10 @@
   (interactive)
   (message "Saving org-agenda-files buffers...")
   (save-some-buffers t (lambda ()
-                         (when (member (buffer-file-name) org-agenda-files)
+                         (when (or (member (buffer-file-name) org-agenda-files)
+                                   (member (buffer-file-name)
+                                           (mapcar (lambda (target) (expand-file-name (car target)))
+                                                   org-refile-targets)))
                            t)))
   )
 
@@ -82,6 +101,16 @@
                    (org-agenda-overriding-header "\nInbox\n")))
             (tags "CLOSED>=\"<today>\""
                   ((org-agenda-overriding-header "\nCompleted today\n")))))))
+
+(when mjhoy/work-org-p
+  (add-to-list 'org-agenda-custom-commands
+               '("P" "Personal todos"
+                 ((todo ""
+                        ((org-agenda-files
+                          (list (concat mjhoy/personal-org-directory "projects.org")
+                                (concat mjhoy/personal-org-directory "inbox.org")))
+                         (org-agenda-overriding-header "\nPersonal todos\n")))))
+               t))
 
 (setopt org-agenda-dim-blocked-tasks nil)
 
