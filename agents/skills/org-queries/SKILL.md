@@ -1,6 +1,6 @@
 ---
 name: org-queries
-description: How to query my personal org files.
+description: How to query my org files (work and personal).
 ---
 
 For my TODO tracking, I use emacs org-mode. Work files live in ~/work-org, which
